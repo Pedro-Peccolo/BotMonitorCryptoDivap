@@ -15,8 +15,7 @@ from collections import defaultdict, deque
 import websocket
 import ssl
 
-# Configuração de logging
-logging.basicConfig(level=logging.INFO)
+# Logger (configuração feita no módulo principal)
 logger = logging.getLogger(__name__)
 
 class LiquidationTracker:

@@ -115,6 +115,40 @@ class DIVAPAlertBot:
 
         logger.info("Bot DIVAP inicializado com tracker de liquidações em tempo real")
 
+    def calculate_next_5m_candle_close(self) -> datetime:
+        """
+        Calcula quando fecha o próximo candle de 5 minutos
+
+        Returns:
+            datetime: Momento do fechamento do próximo candle de 5m
+        """
+        now = datetime.now()
+
+        # Calcula próximo múltiplo de 5 minutos
+        current_minute = now.minute
+        current_second = now.second
+        current_microsecond = now.microsecond
+
+        # Próximo candle fecha no múltiplo de 5 minutos
+        next_candle_minute = ((current_minute // 5) + 1) * 5
+
+        # Se passar de 60 minutos, vai para próxima hora
+        if next_candle_minute >= 60:
+            next_candle = now.replace(
+                hour=now.hour + 1,
+                minute=0,
+                second=0,
+                microsecond=0
+            )
+        else:
+            next_candle = now.replace(
+                minute=next_candle_minute,
+                second=0,
+                microsecond=0
+            )
+
+        return next_candle
+
     def send_telegram_message(self, message: str) -> bool:
         """
         Exibe mensagem no console (Telegram desabilitado temporariamente)
@@ -599,21 +633,17 @@ class DIVAPAlertBot:
             return
 
         cycle_count = 0
+        liquidation_check_count = 0
 
+        # Loop otimizado: sincronizado com fechamento de candles de 5m
         while True:
             try:
                 cycle_count += 1
-                logger.info(f"Iniciando ciclo {cycle_count}")
+                logger.info(f"Iniciando ciclo {cycle_count} (sincronizado com candle 5m)")
 
+                # === VERIFICAÇÕES COMPLETAS DE DIVAP (apenas no fechamento de candle) ===
                 # Itera sobre todos os símbolos e timeframes
                 for symbol in SYMBOLS:
-                    # ALERTA DE LIQUIDAÇÃO (independente de timeframe)
-                    if LIQUIDATION_ALERT_ENABLED:
-                        try:
-                            self.check_liquidation_alert(symbol)
-                        except Exception as e:
-                            logger.error(f"Erro no alerta de liquidação {symbol}: {str(e)}")
-
                     for timeframe in TIMEFRAMES:
                         try:
                             zones = LIQUIDITY_ZONES.get(symbol, [])
@@ -623,19 +653,42 @@ class DIVAPAlertBot:
                             time.sleep(0.1)
 
                         except Exception as e:
-                            logger.error(f"Erro no ciclo {symbol} {timeframe}: {str(e)}")
+                            logger.error(f"Erro no ciclo DIVAP {symbol} {timeframe}: {str(e)}")
                             continue
 
-                logger.info(f"Ciclo {cycle_count} concluído. Aguardando próximo ciclo...")
+                logger.info(f"Ciclo DIVAP {cycle_count} concluído.")
 
-                # Aguarda próximo ciclo
-                time.sleep(MONITORING_INTERVAL_SECONDS)
+                # === VERIFICAÇÕES DE LIQUIDAÇÃO MAIS FREQUENTES ===
+                # Enquanto aguarda o próximo candle de 5m, faz verificações de liquidação a cada 30s
+                next_candle_close = self.calculate_next_5m_candle_close()
+                logger.info(f"Próximo candle 5m fecha em: {next_candle_close}")
+
+                # Loop de verificações de liquidação até o fechamento do candle
+                while datetime.now() < next_candle_close:
+                    liquidation_check_count += 1
+                    logger.info(f"Verificação de liquidação #{liquidation_check_count}")
+
+                    # Verificações de liquidação para todos os símbolos
+                    for symbol in SYMBOLS:
+                        if LIQUIDATION_ALERT_ENABLED:
+                            try:
+                                self.check_liquidation_alert(symbol)
+                            except Exception as e:
+                                logger.error(f"Erro no alerta de liquidação {symbol}: {str(e)}")
+
+                    # Aguarda 30 segundos para próxima verificação de liquidação
+                    time.sleep(MONITORING_INTERVAL_SECONDS)
+
+                    # Verifica se já passou do tempo do candle (segurança)
+                    if datetime.now() >= next_candle_close:
+                        break
 
             except KeyboardInterrupt:
                 logger.info("Bot interrompido pelo usuário")
                 break
             except Exception as e:
                 logger.error(f"Erro no loop principal: {str(e)}")
+                # Em caso de erro, aguarda um tempo antes de tentar novamente
                 time.sleep(MONITORING_INTERVAL_SECONDS)
 
 def main():

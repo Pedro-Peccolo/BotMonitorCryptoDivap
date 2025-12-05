@@ -281,3 +281,88 @@ Monitorando: BT...
 â€¢ LiquidaÃ§Ã£o: $500,000 (2.5x mÃ©dia)
 â€¢ Volume Ratio: 2.1x
 â€¢ Pavio Ratio: 0.65
+2025-12-04 22:33:41,276 - INFO - Bot DIVAP inicializado com tracker de liquidações em tempo real
+2025-12-04 22:33:41,277 - INFO - Iniciando monitoramento DIVAP...
+2025-12-04 22:33:44,358 - INFO - Conexão com Binance estabelecida
+2025-12-04 22:33:47,382 - INFO - Iniciando ciclo 1 (sincronizado com candle 5m)
+2025-12-04 22:33:48,418 - INFO - Websocket connected
+2025-12-04 22:34:04,512 - INFO - Ciclo DIVAP 1 concluído.
+2025-12-04 22:34:04,512 - INFO - Próximo candle 5m fecha em: 2025-12-04 22:35:00
+2025-12-04 22:34:04,512 - INFO - Verificação de liquidação #1
+2025-12-04 22:34:34,526 - INFO - Verificação de liquidação #2
+2025-12-04 22:35:04,536 - INFO - Iniciando ciclo 2 (sincronizado com candle 5m)
+2025-12-04 22:35:21,592 - INFO - Ciclo DIVAP 2 concluído.
+2025-12-04 22:35:21,592 - INFO - Próximo candle 5m fecha em: 2025-12-04 22:40:00
+2025-12-04 22:35:21,592 - INFO - Verificação de liquidação #3
+2025-12-04 22:35:31,892 - INFO - Bot interrompido pelo usuário
+2025-12-04 22:36:16,502 - INFO - Bot DIVAP inicializado com tracker de liquidações em tempo real
+2025-12-04 22:36:16,502 - INFO - Iniciando monitoramento DIVAP...
+2025-12-04 22:36:31,402 - INFO - Bot DIVAP inicializado com tracker de liquidações em tempo real
+2025-12-04 22:36:31,402 - INFO - Iniciando monitoramento DIVAP...
+2025-12-04 22:36:34,514 - INFO - Conexão com Binance estabelecida
+2025-12-04 22:36:35,539 - INFO - Websocket connected
+2025-12-04 22:36:37,533 - INFO - Iniciando ciclo 1 (sincronizado com candle 5m)
+2025-12-04 22:36:54,557 - INFO - Ciclo DIVAP 1 concluído.
+2025-12-04 22:36:54,557 - INFO - Próximo candle 5m fecha em: 2025-12-04 22:40:00
+2025-12-04 22:36:54,557 - INFO - Verificação de liquidação #1
+2025-12-04 22:37:24,566 - INFO - Verificação de liquidação #2
+2025-12-04 22:37:54,572 - INFO - Verificação de liquidação #3
+2025-12-04 22:38:24,579 - INFO - Verificação de liquidação #4
+2025-12-04 22:38:54,585 - INFO - Verificação de liquidação #5
+2025-12-04 22:39:24,600 - INFO - Verificação de liquidação #6
+2025-12-04 22:39:54,605 - INFO - Verificação de liquidação #7
+2025-12-04 22:40:24,620 - INFO - Iniciando ciclo 2 (sincronizado com candle 5m)
+2025-12-04 22:40:41,478 - INFO - Ciclo DIVAP 2 concluído.
+2025-12-04 22:40:41,478 - INFO - Próximo candle 5m fecha em: 2025-12-04 22:45:00
+2025-12-04 22:40:41,478 - INFO - Verificação de liquidação #8
+2025-12-04 22:41:11,493 - INFO - Verificação de liquidação #9
+2025-12-04 22:41:41,500 - INFO - Verificação de liquidação #10
+2025-12-04 22:42:11,500 - INFO - Verificação de liquidação #11
+2025-12-04 22:42:41,514 - INFO - Verificação de liquidação #12
+2025-12-04 22:43:11,525 - INFO - Verificação de liquidação #13
+2025-12-04 22:43:41,532 - INFO - Verificação de liquidação #14
+2025-12-04 22:44:11,545 - INFO - Verificação de liquidação #15
+2025-12-04 22:44:41,561 - INFO - Verificação de liquidação #16
+2025-12-04 22:45:11,574 - INFO - Iniciando ciclo 3 (sincronizado com candle 5m)
+2025-12-04 22:45:28,910 - INFO - Ciclo DIVAP 3 concluído.
+2025-12-04 22:45:28,910 - INFO - Próximo candle 5m fecha em: 2025-12-04 22:50:00
+2025-12-04 22:45:28,910 - INFO - Verificação de liquidação #17
+2025-12-04 22:45:58,918 - INFO - Verificação de liquidação #18
+2025-12-04 22:46:28,930 - INFO - Verificação de liquidação #19
+2025-12-04 22:46:58,938 - INFO - Verificação de liquidação #20
+2025-12-04 22:47:28,952 - INFO - Verificação de liquidação #21
+2025-12-04 22:47:58,957 - INFO - Verificação de liquidação #22
+2025-12-04 22:48:28,971 - INFO - Verificação de liquidação #23
+2025-12-04 22:48:58,982 - INFO - Verificação de liquidação #24
+2025-12-04 22:49:28,989 - INFO - Verificação de liquidação #25
+2025-12-04 22:49:58,995 - INFO - Verificação de liquidação #26
+2025-12-04 22:50:29,010 - INFO - Iniciando ciclo 4 (sincronizado com candle 5m)
+2025-12-04 22:50:47,248 - INFO - Ciclo DIVAP 4 concluído.
+2025-12-04 22:50:47,248 - INFO - Próximo candle 5m fecha em: 2025-12-04 22:55:00
+2025-12-04 22:50:47,248 - INFO - Verificação de liquidação #27
+2025-12-04 22:51:17,263 - INFO - Verificação de liquidação #28
+2025-12-04 22:51:47,278 - INFO - Verificação de liquidação #29
+2025-12-04 22:52:17,280 - INFO - Verificação de liquidação #30
+2025-12-04 22:52:47,292 - INFO - Verificação de liquidação #31
+2025-12-04 22:53:17,295 - INFO - Verificação de liquidação #32
+2025-12-04 22:53:47,299 - INFO - Verificação de liquidação #33
+2025-12-04 22:54:17,300 - INFO - Verificação de liquidação #34
+2025-12-04 22:54:47,312 - INFO - Verificação de liquidação #35
+2025-12-04 22:55:17,320 - INFO - Iniciando ciclo 5 (sincronizado com candle 5m)
+2025-12-04 22:55:35,842 - INFO - Ciclo DIVAP 5 concluído.
+2025-12-04 22:55:35,842 - INFO - Próximo candle 5m fecha em: 2025-12-04 23:00:00
+2025-12-04 22:55:35,842 - INFO - Verificação de liquidação #36
+2025-12-04 22:56:05,842 - INFO - Verificação de liquidação #37
+2025-12-04 22:56:35,857 - INFO - Verificação de liquidação #38
+2025-12-04 22:57:05,867 - INFO - Verificação de liquidação #39
+2025-12-04 22:57:35,881 - INFO - Verificação de liquidação #40
+2025-12-04 22:58:05,883 - INFO - Verificação de liquidação #41
+2025-12-04 22:58:35,886 - INFO - Verificação de liquidação #42
+2025-12-04 22:59:05,893 - INFO - Verificação de liquidação #43
+2025-12-04 22:59:35,905 - INFO - Verificação de liquidação #44
+2025-12-04 23:00:05,911 - INFO - Iniciando ciclo 6 (sincronizado com candle 5m)
+2025-12-04 23:00:22,996 - INFO - Ciclo DIVAP 6 concluído.
+2025-12-04 23:00:22,996 - INFO - Próximo candle 5m fecha em: 2025-12-04 23:05:00
+2025-12-04 23:00:22,996 - INFO - Verificação de liquidação #45
+2025-12-04 23:00:53,005 - INFO - Verificação de liquidação #46
+2025-12-04 23:00:53,581 - INFO - Bot interrompido pelo usuário
